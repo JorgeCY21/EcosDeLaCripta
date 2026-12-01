@@ -20,8 +20,10 @@ namespace EcosDeLaCripta.EditorTools
             CameraFollow cameraRig = Object.FindFirstObjectByType<CameraFollow>();
             Require(cameraRig != null, "Falta CameraFollow");
             Require(Object.FindFirstObjectByType<HUDController>() != null, "Falta HUDController");
-            Require(Object.FindObjectsByType<EnemyAI>(FindObjectsSortMode.None).Length == 15, "El nivel debe tener 15 enemigos");
-            Require(Object.FindObjectsByType<EnemyHealthBar>(FindObjectsSortMode.None).Length == 15, "Todos los enemigos deben tener barra de vida");
+            Require(Object.FindObjectsByType<EnemyAI>(FindObjectsSortMode.None).Length == 12, "El nivel debe tener 12 enemigos clásicos");
+            Require(Object.FindObjectsByType<SoulAgent>(FindObjectsSortMode.None).Length == LevelBuilder.SoulCount, "Faltan almas del enjambre");
+            Require(Object.FindObjectsByType<SoulFlock>(FindObjectsSortMode.None).Length == 1, "Debe existir un enjambre de almas");
+            Require(Object.FindObjectsByType<EnemyHealthBar>(FindObjectsSortMode.None).Length == 12 + LevelBuilder.SoulCount, "Todos los enemigos deben tener barra de vida");
             Require(Object.FindObjectsByType<KillGate>(FindObjectsSortMode.None).Length == 5, "El nivel debe tener 5 sellos");
             Require(Object.FindObjectsByType<SpikeTrap>(FindObjectsSortMode.None).Length == 8, "El nivel debe tener 8 trampas");
             Require(Object.FindObjectsByType<PowerUp>(FindObjectsSortMode.None).Length == 8, "El nivel debe tener 8 power-ups visibles");

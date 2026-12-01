@@ -41,8 +41,10 @@ namespace EcosDeLaCripta.EditorTools
         private const float CellSize = 1f;
         private const int RoomSize = 11;
         private const int ArenaRoomSize = 13;
+        internal const int SoulRoomSize = 15;
         private const int DoorWidth = 3;
         private const int CorridorLength = 5;
+        public const int SoulCount = 10;
 
         private static readonly Color Orange = new Color(0.85f, 0.47f, 0.16f);
         private static readonly Color WineRed = new Color(0.55f, 0.18f, 0.22f);
@@ -129,9 +131,12 @@ namespace EcosDeLaCripta.EditorTools
             Vector2Int corridor0 = new Vector2Int(RoomSize, (RoomSize - DoorWidth) / 2);
             Vector2Int room1 = new Vector2Int(RoomSize + CorridorLength, 0);
             Vector2Int corridor1 = new Vector2Int(room1.x + RoomSize, (RoomSize - DoorWidth) / 2);
-            Vector2Int room2 = new Vector2Int(corridor1.x + CorridorLength, 0);
-            Vector2Int corridor2 = new Vector2Int(room2.x + RoomSize, (RoomSize - DoorWidth) / 2);
-            Vector2Int room3 = new Vector2Int(corridor2.x + CorridorLength, 0);
+            // La sala de almas crece dos celdas por lado y ocupa parte de ambos pasillos.
+            int soulExpansion = (SoulRoomSize - RoomSize) / 2;
+            int soulCorridorLength = CorridorLength - soulExpansion;
+            Vector2Int room2 = new Vector2Int(corridor1.x + soulCorridorLength, -soulExpansion);
+            Vector2Int corridor2 = new Vector2Int(room2.x + SoulRoomSize, (RoomSize - DoorWidth) / 2);
+            Vector2Int room3 = new Vector2Int(corridor2.x + soulCorridorLength, 0);
             Vector2Int corridor3 = new Vector2Int(room3.x + RoomSize, (RoomSize - DoorWidth) / 2);
             Vector2Int room4 = new Vector2Int(corridor3.x + CorridorLength, -1);
             Vector2Int corridor4 = new Vector2Int(room4.x + ArenaRoomSize, (RoomSize - DoorWidth) / 2);
@@ -140,9 +145,9 @@ namespace EcosDeLaCripta.EditorTools
             BuildRoomGrid(roomsParent, room0, doorEast: true, doorWest: false);
             BuildCorridorGrid(roomsParent, corridor0);
             BuildRoomGrid(roomsParent, room1, doorEast: true, doorWest: true);
-            BuildCorridorGrid(roomsParent, corridor1);
-            BuildRoomGrid(roomsParent, room2, doorEast: true, doorWest: true);
-            BuildCorridorGrid(roomsParent, corridor2);
+            BuildCorridorGrid(roomsParent, corridor1, soulCorridorLength);
+            BuildRoomGrid(roomsParent, room2, doorEast: true, doorWest: true, width: SoulRoomSize, height: SoulRoomSize);
+            BuildCorridorGrid(roomsParent, corridor2, soulCorridorLength);
             BuildRoomGrid(roomsParent, room3, doorEast: true, doorWest: true);
             BuildCorridorGrid(roomsParent, corridor3);
             BuildRoomGrid(roomsParent, room4, doorEast: true, doorWest: true, width: ArenaRoomSize, height: ArenaRoomSize);
@@ -162,7 +167,7 @@ namespace EcosDeLaCripta.EditorTools
             PlaceTorch(propsParent, CellToWorld(room1, 1, RoomSize - 2), torchPoleMat, torchFlameMat);
             PlaceTorch(propsParent, CellToWorld(room1, RoomSize - 2, 1), torchPoleMat, torchFlameMat);
             PlaceTorch(propsParent, CellToWorld(room2, 1, 1), torchPoleMat, torchFlameMat);
-            PlaceTorch(propsParent, CellToWorld(room2, RoomSize - 2, RoomSize - 2), torchPoleMat, torchFlameMat);
+            PlaceTorch(propsParent, CellToWorld(room2, SoulRoomSize - 2, SoulRoomSize - 2), torchPoleMat, torchFlameMat);
             PlaceTorch(propsParent, CellToWorld(room3, 1, RoomSize - 2), torchPoleMat, torchFlameMat);
             PlaceTorch(propsParent, CellToWorld(room3, RoomSize - 2, 1), torchPoleMat, torchFlameMat);
             PlaceTorch(propsParent, CellToWorld(room4, 1, 1), torchPoleMat, torchFlameMat);
@@ -173,7 +178,7 @@ namespace EcosDeLaCripta.EditorTools
             // Altares luminosos que dan identidad visual y orientan el recorrido.
             BuildRune(propsParent, CellToWorld(room0, 5, 5), cyanRuneMat, new Color(0.1f, 0.75f, 1f), 1.25f);
             BuildRune(propsParent, CellToWorld(room1, 5, 5), runeMat, new Color(1f, 0.12f, 0.03f), 1.55f);
-            BuildRune(propsParent, CellToWorld(room2, 5, 5), greenRuneMat, new Color(0.08f, 1f, 0.35f), 1.45f);
+            BuildRune(propsParent, CellToWorld(room2, 7, 7), greenRuneMat, new Color(0.08f, 1f, 0.35f), 1.45f);
             BuildRune(propsParent, CellToWorld(room3, 5, 5), violetRuneMat, new Color(0.62f, 0.12f, 1f), 1.7f);
             BuildRune(propsParent, CellToWorld(room4, 6, 6), cyanRuneMat, new Color(0.1f, 0.75f, 1f), 2.1f);
             BuildRune(propsParent, CellToWorld(room5, 6, 7), runeMat, new Color(1f, 0.05f, 0.02f), 2.4f);
@@ -184,15 +189,15 @@ namespace EcosDeLaCripta.EditorTools
             SpawnKenney("table", propsParent, CellToWorld(room1, 5, 8));
             SpawnKenney("chair", propsParent, CellToWorld(room1, 5, 7));
             SpawnKenney("banner", propsParent, CellToWorld(room1, 5, 10) + Vector3.up * 0.01f);
-            SpawnKenney("chest", propsParent, CellToWorld(room2, 8, 2));
-            SpawnKenney("rocks", propsParent, CellToWorld(room2, 2, 8));
+            SpawnKenney("chest", propsParent, CellToWorld(room2, 12, 2));
+            SpawnKenney("rocks", propsParent, CellToWorld(room2, 2, 12));
             SpawnKenney("stones", propsParent, CellToWorld(room0, 8, 2));
             SpawnKenney("dirt", propsParent, CellToWorld(room0, 3, 8));
             SpawnKenney("stones", propsParent, CellToWorld(room1, 2, 2));
             SpawnKenney("dirt", propsParent, CellToWorld(room1, 8, 8));
-            SpawnKenney("shield-round", propsParent, CellToWorld(room2, 8, 8));
+            SpawnKenney("shield-round", propsParent, CellToWorld(room2, 12, 12));
             SpawnKenney("wood-structure", propsParent, CellToWorld(room2, 3, 3));
-            SpawnKenney("wood-structure", propsParent, CellToWorld(room2, 7, 7));
+            SpawnKenney("wood-structure", propsParent, CellToWorld(room2, 11, 11));
             SpawnKenney("barrel", propsParent, CellToWorld(room3, 2, 8));
             SpawnKenney("barrel", propsParent, CellToWorld(room3, 8, 2));
             SpawnKenney("banner", propsParent, CellToWorld(room3, 5, 10));
@@ -204,15 +209,15 @@ namespace EcosDeLaCripta.EditorTools
             // Sellos de progresión: cada sala debe limpiarse antes de continuar.
             BuildKillGate(root.transform, new Vector3(room0.x + RoomSize - 1, 0f, 5f), 2, runeMat);
             BuildKillGate(root.transform, new Vector3(room1.x + RoomSize - 1, 0f, 5f), 5, runeMat);
-            BuildKillGate(root.transform, new Vector3(room2.x + RoomSize - 1, 0f, 5f), 8, greenRuneMat);
-            BuildKillGate(root.transform, new Vector3(room3.x + RoomSize - 1, 0f, 5f), 11, violetRuneMat);
-            BuildKillGate(root.transform, new Vector3(room4.x + ArenaRoomSize - 1, 0f, 5f), 12, cyanRuneMat);
+            BuildKillGate(root.transform, new Vector3(room2.x + SoulRoomSize - 1, 0f, 5f), 5 + SoulCount, greenRuneMat);
+            BuildKillGate(root.transform, new Vector3(room3.x + RoomSize - 1, 0f, 5f), 8 + SoulCount, violetRuneMat);
+            BuildKillGate(root.transform, new Vector3(room4.x + ArenaRoomSize - 1, 0f, 5f), 9 + SoulCount, cyanRuneMat);
 
             // Trampas telegrafiadas: obligan a moverse y usar el impulso.
             BuildSpikeTrap(propsParent, CellToWorld(room1, 4, 4));
             BuildSpikeTrap(propsParent, CellToWorld(room1, 6, 6));
-            BuildSpikeTrap(propsParent, CellToWorld(room2, 3, 5));
-            BuildSpikeTrap(propsParent, CellToWorld(room2, 7, 5));
+            BuildSpikeTrap(propsParent, CellToWorld(room2, 3, 7));
+            BuildSpikeTrap(propsParent, CellToWorld(room2, 11, 7));
             BuildSpikeTrap(propsParent, CellToWorld(room3, 4, 7));
             BuildSpikeTrap(propsParent, CellToWorld(room3, 6, 3));
             BuildSpikeTrap(propsParent, CellToWorld(room5, 3, 6));
@@ -253,16 +258,7 @@ namespace EcosDeLaCripta.EditorTools
             acolyteA.ConfigureRanged(enemyBoltPrefab);
             acolyteA.ConfigureAudio(attackClip);
 
-            EnemyAI cryptScoutA = BuildEnemy(root.transform, CellToWorld(room2, 3, 7), kenneyMat, enemyAnimCtrl, scale: 0.9f, maxHealth: 3);
-            cryptScoutA.ConfigureVariant(3f, 6.8f, 1, 125, 7.2f);
-            cryptScoutA.ConfigureAudio(attackClip);
-            EnemyAI cryptScoutB = BuildEnemy(root.transform, CellToWorld(room2, 7, 3), kenneyMat, enemyAnimCtrl, scale: 0.9f, maxHealth: 3);
-            cryptScoutB.ConfigureVariant(3f, 6.8f, 1, 125, 7.2f);
-            cryptScoutB.ConfigureAudio(attackClip);
-            EnemyAI acolyteB = BuildEnemy(root.transform, CellToWorld(room2, 8, 8), bossMat, enemyAnimCtrl, scale: 0.95f, maxHealth: 3);
-            acolyteB.ConfigureVariant(2.1f, 5f, 1, 175, 8f);
-            acolyteB.ConfigureRanged(enemyBoltPrefab, 7.5f, 4.6f, 1.5f);
-            acolyteB.ConfigureAudio(attackClip);
+            BuildSoulEncounter(root.transform, room2, attackClip);
 
             EnemyAI brute = BuildEnemy(root.transform, CellToWorld(room3, 5, 7), bossMat, enemyAnimCtrl, scale: 1.35f, maxHealth: 8);
             brute.ConfigureVariant(1.95f, 5.5f, 2, 275, 8f, 1.65f);
@@ -307,8 +303,8 @@ namespace EcosDeLaCripta.EditorTools
             BuildPowerUp(propsParent, CellToWorld(room0, 8, 8), PowerUpType.Damage, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room1, 5, 2), PowerUpType.Speed, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room1, 8, 2), PowerUpType.Health, pickupClip);
-            BuildPowerUp(propsParent, CellToWorld(room2, 5, 8), PowerUpType.Health, pickupClip);
-            BuildPowerUp(propsParent, CellToWorld(room2, 5, 2), PowerUpType.Damage, pickupClip);
+            BuildPowerUp(propsParent, CellToWorld(room2, 7, 12), PowerUpType.Health, pickupClip);
+            BuildPowerUp(propsParent, CellToWorld(room2, 7, 2), PowerUpType.Damage, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room3, 2, 2), PowerUpType.Speed, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room4, 2, 2), PowerUpType.Health, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room5, 2, 2), PowerUpType.Health, pickupClip);
@@ -318,7 +314,7 @@ namespace EcosDeLaCripta.EditorTools
             GameObject gmGo = new GameObject("GameManager");
             gmGo.transform.SetParent(root.transform);
             GameManager gm = gmGo.AddComponent<GameManager>();
-            gm.SetTotalEnemies(15);
+            gm.SetTotalEnemies(12 + SoulCount);
 
             BuildLevelUI(root.transform, player.GetComponent<Health>(), hurtClip);
 
@@ -334,7 +330,71 @@ namespace EcosDeLaCripta.EditorTools
             return new Vector3((roomOrigin.x + localX) * CellSize, 0f, (roomOrigin.y + localZ) * CellSize);
         }
 
-        private static void BuildRoomGrid(Transform parent, Vector2Int origin, bool doorEast, bool doorWest, int width = RoomSize, int height = RoomSize)
+        internal static void BuildSoulEncounter(Transform parent, Vector2Int room, AudioClip attackClip)
+        {
+            Transform swarm = NewChild(parent, "EnjambreDeAlmas");
+            SoulFlock flock = swarm.gameObject.AddComponent<SoulFlock>();
+            flock.Configure(new Vector2(room.x + 1f, room.y + 1f),
+                new Vector2(room.x + SoulRoomSize - 2f, room.y + SoulRoomSize - 2f), attackClip);
+            Material soulMat = CreateMaterial("Mat_Soul", new Color(0.15f, 0.85f, 0.68f), 0.2f,
+                new Color(0.1f, 1f, 0.65f) * 2.3f);
+            Material eyeMat = CreateMaterial("Mat_SoulEyes", new Color(0.015f, 0.035f, 0.05f), 0f);
+            string trailPath = MaterialsFolder + "/Mat_SoulTrail.mat";
+            Material trailMat = AssetDatabase.LoadAssetAtPath<Material>(trailPath);
+            if (trailMat == null)
+            {
+                trailMat = new Material(Shader.Find("Sprites/Default"));
+                AssetDatabase.CreateAsset(trailMat, trailPath);
+            }
+            for (int i = 0; i < SoulCount; i++)
+            {
+                float angle = i * Mathf.PI * 2f / SoulCount;
+                GameObject soul = new GameObject($"Alma_{i + 1:00}");
+                soul.transform.SetParent(swarm, false);
+                soul.transform.position = CellToWorld(room, 7, 7) + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * 2.1f;
+                CharacterController controller = soul.AddComponent<CharacterController>();
+                controller.height = 1.25f;
+                controller.radius = 0.28f;
+                controller.center = Vector3.up * 0.625f;
+                controller.skinWidth = 0.02f;
+                controller.minMoveDistance = 0f;
+                Transform visual = NewChild(soul.transform, "SoulVisual");
+                visual.localPosition = Vector3.up * 0.65f;
+                CreatePrimitiveChild(visual, PrimitiveType.Sphere, "GlowHead", Vector3.up * 0.14f,
+                    new Vector3(0.6f, 0.66f, 0.52f), soulMat, removeCollider: true);
+                CreatePrimitiveChild(visual, PrimitiveType.Sphere, "WispBody", Vector3.down * 0.14f,
+                    new Vector3(0.37f, 0.55f, 0.34f), soulMat, removeCollider: true);
+                CreatePrimitiveChild(visual, PrimitiveType.Sphere, "LeftEye", new Vector3(-0.11f, 0.19f, 0.235f),
+                    new Vector3(0.09f, 0.13f, 0.055f), eyeMat, removeCollider: true);
+                CreatePrimitiveChild(visual, PrimitiveType.Sphere, "RightEye", new Vector3(0.11f, 0.19f, 0.235f),
+                    new Vector3(0.09f, 0.13f, 0.055f), eyeMat, removeCollider: true);
+                TrailRenderer trail = visual.gameObject.AddComponent<TrailRenderer>();
+                trail.sharedMaterial = trailMat;
+                trail.time = 0.5f;
+                trail.minVertexDistance = 0.08f;
+                trail.startWidth = 0.28f;
+                trail.endWidth = 0f;
+                trail.startColor = new Color(0.15f, 1f, 0.65f, 0.65f);
+                trail.endColor = new Color(0.05f, 0.7f, 0.55f, 0f);
+                trail.shadowCastingMode = ShadowCastingMode.Off;
+                soul.AddComponent<Health>().SetMax(2);
+                soul.AddComponent<SoulAgent>().Configure(flock, visual);
+                soul.AddComponent<DamageFeedback>();
+                soul.AddComponent<EnemyHealthBar>();
+            }
+            Transform sign = NewChild(swarm, "SoulEncounterSign");
+            sign.position = CellToWorld(room, 7, SoulRoomSize - 2) + Vector3.up * 1.7f;
+            TextMesh label = sign.gameObject.AddComponent<TextMesh>();
+            label.text = "ENJAMBRE DE ALMAS\nLibera las almas para romper el sello";
+            label.fontSize = 48;
+            label.characterSize = 0.035f;
+            label.anchor = TextAnchor.MiddleCenter;
+            label.alignment = TextAlignment.Center;
+            label.color = new Color(0.3f, 1f, 0.75f);
+            sign.rotation = Quaternion.Euler(35f, 0f, 0f);
+        }
+
+        internal static void BuildRoomGrid(Transform parent, Vector2Int origin, bool doorEast, bool doorWest, int width = RoomSize, int height = RoomSize)
         {
             Transform room = NewChild(parent, $"Room_{origin.x}");
             int doorStart = (height - DoorWidth) / 2;
@@ -380,10 +440,10 @@ namespace EcosDeLaCripta.EditorTools
             return result;
         }
 
-        private static void BuildCorridorGrid(Transform parent, Vector2Int origin)
+        private static void BuildCorridorGrid(Transform parent, Vector2Int origin, int length = CorridorLength)
         {
             Transform corridor = NewChild(parent, $"Corridor_{origin.x}");
-            for (int cx = 0; cx < CorridorLength; cx++)
+            for (int cx = 0; cx < length; cx++)
             {
                 for (int cz = 0; cz < DoorWidth; cz++)
                 {
