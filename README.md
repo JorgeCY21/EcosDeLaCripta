@@ -19,6 +19,7 @@ Para generar una versión de Windows de 64 bits, usa **Ecos de la Cripta > Crear
 | Saltar | Espacio |
 | Impulso | Shift |
 | Alternar vista cenital / primera persona | T |
+| Interactuar con el altar del ritual AR | E |
 
 El proyecto conserva los archivos `.meta` de Unity para mantener las referencias entre escenas, scripts y recursos. Las carpetas generadas como `Library` se crean automáticamente al abrirlo.
 
@@ -42,4 +43,20 @@ Para experimentar, selecciona `Level1/EnjambreDeAlmas` en la jerarquía y ajusta
 
 El nivel tiene 22 enemigos en total: 12 clásicos y 10 almas. Los cinco sellos requieren 2, 5, 15, 18 y 19 bajas acumuladas. La victoria sigue dependiendo del jefe final.
 
+Hay una poción **VIDA +2** en el pasillo entre la sala de los tres enemigos difíciles y la arena del Guardián de Trayectoria. Se recoge al pasar por encima y recupera hasta dos puntos, sin superar la vida máxima. El nivel tiene nueve mejoras en total.
+
 Ejecuta **Ecos de la Cripta > Validar enjambre de almas** fuera de Play Mode y con la escena guardada para verificar conteos, patrulla, persecución, reagrupamiento, proyectiles, puntaje y apertura del sello. El resultado queda en `Temp/SoulFlockValidation.txt`; las capturas de patrulla y persecución, en `Temp/SoulFlock.png` y `Temp/SoulFlockChase.png`. La prueba vuelve a abrir la escena guardada al terminar. **Construir Solo Nivel 1** también incluye el encuentro al regenerar el nivel completo.
+
+## Ritual AR: la Égida de las Almas (Laboratorio 09)
+
+Tras derrotar al Guardián de Trayectoria, el altar del pasillo final invita a pulsar **E**. El juego se pausa y muestra un sello original y un desafío de seis dígitos. En el complemento Android, introduce ese desafío, enfoca el sello del monitor, memoriza el orden de SOL / LUNA / ECO y repítelo con los tres botones. El escudo se restaura y la app entrega ocho dígitos para canjear en el altar de PC.
+
+El canje abre el sello final y equipa una Égida que absorbe tres impactos. Los impactos simultáneos comparten un breve intervalo de protección. Las runas alrededor del héroe y el indicador del HUD muestran las cargas restantes. Si mueres después del ritual, **R** o Reintentar te devuelven al pasillo final con el escudo restaurado, conservando el puntaje y las bajas anteriores al pacto. Los enemigos de la arena final se reinician. Este punto de reintento dura durante la sesión; volver al menú o cerrar el juego inicia una aventura nueva.
+
+La app móvil y el juego de PC comparten el protocolo de códigos y las reglas del ritual. No necesitan red, cuentas ni un servidor. El intercambio es manual y sirve para vincular el desafío de la demostración; no pretende ofrecer protección contra trampas. Un código de otra partida no sirve y una recompensa ya canjeada no recarga el escudo.
+
+El reconocimiento usa **Vuforia 11.4.4 e Image Target**, con el mismo PNG que muestra PC, no un QR ni una captura arbitraria del nivel. Al perder el seguimiento, la app oculta el modelo y detiene la secuencia sin borrar los aciertos. Las tres runas permanecen bloqueadas hasta terminar la demostración de la secuencia. La imagen está generada por `Tools/create_ritual_marker.py` y contiene detalles asimétricos para el seguimiento.
+
+El proyecto Android se encuentra en **ARCompanion** y usa **Unity 6000.6.0f1**. El juego de PC conserva **6000.3.15f1** y no incorpora el SDK móvil de Vuforia. Consulta `ARCompanion/README.md` para preparar las dependencias locales y crear el APK. La licencia y el paquete de Vuforia (más de 100 MB) están excluidos de Git, al igual que cachés y entregables.
+
+En Unity PC, **Ecos de la Cripta > Validar ritual AR y escudo** prueba el canje, la pausa, la primera persona, los tres impactos, el punto de reintento y la victoria final. **Demostrar altar AR (Play Mode)** prepara solo en el editor un recorrido ya completado hasta el altar para probar con el celular; no entrega un código de recompensa ni omite el ritual. La captura del altar y el informe se guardan en `Temp/RitualPC.png` y `Temp/RitualValidation.txt`.

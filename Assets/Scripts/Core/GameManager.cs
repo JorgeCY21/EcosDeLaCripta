@@ -60,8 +60,9 @@ namespace EcosDeLaCripta.Core
 
         public void StartLevel()
         {
-            Score = 0;
-            enemiesDefeated = 0;
+            Ritual.RitualProgress.BeginLevel(out int restoredScore, out int restoredKills);
+            Score = restoredScore;
+            enemiesDefeated = restoredKills;
             bossDefeated = false;
             SetState(GameState.Playing);
             OnScoreChanged?.Invoke(Score);
@@ -92,12 +93,14 @@ namespace EcosDeLaCripta.Core
 
         public void RestartLevel()
         {
+            if (State == GameState.Lost) Ritual.RitualProgress.RequestRestore();
             Scene scene = SceneManager.GetActiveScene();
             SceneManager.LoadScene(scene.buildIndex);
         }
 
         public void ReturnToMenu()
         {
+            Ritual.RitualProgress.Reset();
             SceneManager.LoadScene(MainMenuScene);
         }
 

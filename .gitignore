@@ -60,3 +60,12 @@ Thumbs.db
 *.zip
 *.7z
 *.rar
+
+# Dependencias locales del complemento AR (preparadas por Tools/PrepareRitualAR.ps1)
+/ARCompanion/Packages/com.ptc.vuforia.engine-*.tgz
+/ARCompanion/Assets/Resources/VuforiaConfiguration.asset
+/ARCompanion/Assets/Resources/VuforiaConfiguration.asset.meta
+/ARCompanion/Assets/Shared/
+/ARCompanion/Assets/Shared.meta
+/ARCompanion/Local/
+/ARCompanion/.utmp/

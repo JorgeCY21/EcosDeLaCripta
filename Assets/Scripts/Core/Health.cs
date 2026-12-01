@@ -44,6 +44,8 @@ namespace EcosDeLaCripta.Core
         public void TakeDamage(int amount)
         {
             if (IsDead || amount <= 0 || invulnerableTimer > 0f) return;
+            var shield = GetComponent<Ritual.WardShield>();
+            if (shield != null && shield.TryAbsorb()) return;
             Current = Mathf.Max(0, Current - amount);
             OnChanged?.Invoke(Current, maxHealth);
             OnDamaged?.Invoke(amount);
