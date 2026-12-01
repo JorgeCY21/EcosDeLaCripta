@@ -23,15 +23,19 @@ namespace EcosDeLaCripta.UI
         [SerializeField] private Button retryLostButton;
         [SerializeField] private Button menuWonButton;
         [SerializeField] private Button menuLostButton;
+        [SerializeField] private Button surveyWonButton;
+        [SerializeField] private Button surveyLostButton;
 
         private Health playerHealth;
         private PlayerController playerController;
         private Coroutine pickupRoutine;
+        private GUESS18Survey survey;
 
         /// <summary>Usado por el LevelBuilder de editor para enlazar todos los elementos del HUD generados.</summary>
         public void Bind(Slider hpSlider, Text hpText, Text score, Text objective, Text pickupAnnouncement,
             GameObject won, GameObject lost,
-            Button wonRetryBtn, Button lostRetryBtn, Button wonMenuBtn, Button lostMenuBtn)
+            Button wonRetryBtn, Button lostRetryBtn, Button wonMenuBtn, Button lostMenuBtn,
+            Button wonSurveyBtn, Button lostSurveyBtn)
         {
             healthSlider = hpSlider;
             healthText = hpText;
@@ -44,6 +48,8 @@ namespace EcosDeLaCripta.UI
             retryLostButton = lostRetryBtn;
             menuWonButton = wonMenuBtn;
             menuLostButton = lostMenuBtn;
+            surveyWonButton = wonSurveyBtn;
+            surveyLostButton = lostSurveyBtn;
         }
 
         private void Start()
@@ -52,6 +58,12 @@ namespace EcosDeLaCripta.UI
             if (retryLostButton != null) retryLostButton.onClick.AddListener(() => GameManager.Instance.RestartLevel());
             if (menuWonButton != null) menuWonButton.onClick.AddListener(() => GameManager.Instance.ReturnToMenu());
             if (menuLostButton != null) menuLostButton.onClick.AddListener(() => GameManager.Instance.ReturnToMenu());
+            survey = gameObject.AddComponent<GUESS18Survey>();
+            Canvas canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) canvas = FindFirstObjectByType<Canvas>();
+            if (canvas != null) survey.Configure(canvas.transform, CloseSurvey);
+            if (surveyWonButton != null) surveyWonButton.onClick.AddListener(() => OpenSurvey("victoria"));
+            if (surveyLostButton != null) surveyLostButton.onClick.AddListener(() => OpenSurvey("derrota"));
 
             if (GameManager.Instance != null)
             {
@@ -144,6 +156,19 @@ namespace EcosDeLaCripta.UI
         {
             if (wonPanel != null) wonPanel.SetActive(state == GameState.Won);
             if (lostPanel != null) lostPanel.SetActive(state == GameState.Lost);
+        }
+
+        private void OpenSurvey(string outcome)
+        {
+            if (surveyWonButton != null) surveyWonButton.interactable = false;
+            if (surveyLostButton != null) surveyLostButton.interactable = false;
+            survey?.Open(outcome);
+        }
+
+        private void CloseSurvey()
+        {
+            if (surveyWonButton != null) surveyWonButton.interactable = true;
+            if (surveyLostButton != null) surveyLostButton.interactable = true;
         }
 
         private void OnDestroy()

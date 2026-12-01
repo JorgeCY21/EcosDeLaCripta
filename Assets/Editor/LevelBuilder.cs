@@ -1069,6 +1069,7 @@ namespace EcosDeLaCripta.EditorTools
             GameObject menuPanel = CreateUIImage(canvasT, "MenuPanel", new Color(0, 0, 0, 0.16f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             GameObject titlePlate = CreateUIImage(menuPanel.transform, "TitlePlate", new Color(0.018f, 0.012f, 0.018f, 0.88f),
                 new Vector2(0f, 0f), new Vector2(0.46f, 1f), Vector2.zero, Vector2.zero);
+            CryptUITheme.FramePanel(titlePlate, Orange, 5f);
             Text title = CreateText(titlePlate.transform, "Title", "ECOS DE LA\nCRIPTA", 68, Orange,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 175), new Vector2(720, 180), TextAnchor.MiddleCenter);
             title.fontStyle = FontStyle.Bold;
@@ -1084,6 +1085,7 @@ namespace EcosDeLaCripta.EditorTools
                 Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
             GameObject manualFrame = CreateUIImage(instructionsPanel.transform, "ManualFrame", new Color(0.42f, 0.20f, 0.09f, 0.98f),
                 new Vector2(0.09f, 0.07f), new Vector2(0.91f, 0.93f), Vector2.zero, Vector2.zero);
+            CryptUITheme.FramePanel(manualFrame, Orange, 5f);
             GameObject manualInner = CreateUIImage(manualFrame.transform, "ManualInner", new Color(0.025f, 0.018f, 0.026f, 0.98f),
                 Vector2.zero, Vector2.one, new Vector2(5f, 5f), new Vector2(-5f, -5f));
 
@@ -1103,6 +1105,9 @@ namespace EcosDeLaCripta.EditorTools
 
             // ---------- Panel de carga ----------
             GameObject loadingPanel = CreateUIImage(canvasT, "LoadingPanel", new Color(0.03f, 0.025f, 0.03f, 0.96f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            GameObject loadingPlate = CreateUIImage(loadingPanel.transform, "LoadingPlate", new Color(0.025f, 0.019f, 0.023f, 0.92f),
+                new Vector2(0.25f, 0.33f), new Vector2(0.75f, 0.68f), Vector2.zero, Vector2.zero);
+            CryptUITheme.FramePanel(loadingPlate, Orange, 4f);
             CreateText(loadingPanel.transform, "LoadingTitle", "ECOS DE LA CRIPTA", 40, Orange,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 60), new Vector2(900, 60), TextAnchor.MiddleCenter);
 
@@ -1150,6 +1155,7 @@ namespace EcosDeLaCripta.EditorTools
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), anchoredPosition + new Vector2(-338f, -113f), anchoredPosition + new Vector2(342f, 117f));
             GameObject card = CreateUIImage(parent, name, new Color(0.075f, 0.058f, 0.07f, 1f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), anchoredPosition + new Vector2(-340f, -110f), anchoredPosition + new Vector2(340f, 110f));
+            CryptUITheme.FramePanel(card, accent, 3f);
             shadow.transform.SetAsFirstSibling();
             CreateUIImage(card.transform, "Accent", accent, new Vector2(0f, 0f), new Vector2(0f, 1f), Vector2.zero, new Vector2(8f, 0f));
             Text numberText = CreateText(card.transform, "Number", number, 44, new Color(accent.r, accent.g, accent.b, 0.28f),
@@ -1196,13 +1202,20 @@ namespace EcosDeLaCripta.EditorTools
             damageOverlayGo.AddComponent<PlayerDamageOverlay>().Configure(playerHealth, hurtClip);
             damageOverlayGo.transform.SetAsFirstSibling();
 
+            GameObject healthPlate = CreateUIImage(hud, "VitalityPlate", new Color(0.025f, 0.018f, 0.022f, 0.72f),
+                new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(18f, -112f), new Vector2(328f, -14f));
+            CryptUITheme.FramePanel(healthPlate, WineRed, 2f);
             Slider slider = BuildHealthSlider(hud);
             Text healthText = CreateText(hud, "HealthText", "Vida: 5/5", 20, Color.white,
                 new Vector2(0, 1), new Vector2(0, 1), new Vector2(0, 1), new Vector2(30, -66), new Vector2(280, 30), TextAnchor.UpperLeft);
+            GameObject scorePlate = CreateUIImage(hud, "ScorePlate", new Color(0.025f, 0.018f, 0.022f, 0.72f),
+                new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-328f, -76f), new Vector2(-18f, -14f));
+            CryptUITheme.FramePanel(scorePlate, Orange, 2f);
             Text scoreText = CreateText(hud, "ScoreText", "Puntaje: 0", 26, Orange,
                 new Vector2(1, 1), new Vector2(1, 1), new Vector2(1, 1), new Vector2(-30, -30), new Vector2(280, 36), TextAnchor.UpperRight);
             GameObject objectivePlate = CreateUIImage(hud, "ObjectivePlate", new Color(0.025f, 0.018f, 0.025f, 0.82f),
                 new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(-300f, -78f), new Vector2(300f, -18f));
+            CryptUITheme.FramePanel(objectivePlate, Orange, 2f);
             Text objectiveText = CreateText(objectivePlate.transform, "ObjectiveText", "PURGA LA ANTESALA  •  0/2", 22, new Color(1f, 0.66f, 0.2f),
                 Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, TextAnchor.MiddleCenter);
             objectiveText.fontStyle = FontStyle.Bold;
@@ -1229,24 +1242,32 @@ namespace EcosDeLaCripta.EditorTools
             if (cameraRig != null) cameraRig.ConfigureFirstPersonUI(crosshair, perspectiveToast);
 
             GameObject wonPanel = CreateUIImage(canvasT, "WonPanel", new Color(0.04f, 0.06f, 0.04f, 0.92f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            GameObject wonAltar = CreateUIImage(wonPanel.transform, "CompletionAltar", new Color(0.025f, 0.032f, 0.024f, 0.92f),
+                new Vector2(0.19f, 0.18f), new Vector2(0.81f, 0.82f), Vector2.zero, Vector2.zero);
+            CryptUITheme.FramePanel(wonAltar, GoldGem, 5f);
             CreateText(wonPanel.transform, "Title", "¡FASE 1 COMPLETADA!", 52, new Color(0.4f, 0.85f, 0.5f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 60), new Vector2(1000, 80), TextAnchor.MiddleCenter);
-            Button wonRetry = CreateButton(wonPanel.transform, "RetryButton", "JUGAR DE NUEVO", new Vector2(-160, -50), new Vector2(280, 64), Orange, Color.black);
-            Button wonMenu = CreateButton(wonPanel.transform, "MenuButton", "MENÚ", new Vector2(160, -50), new Vector2(280, 64), CharcoalLight, Color.white);
+            Button wonRetry = CreateButton(wonPanel.transform, "RetryButton", "JUGAR DE NUEVO", new Vector2(-170, -50), new Vector2(280, 64), Orange, Color.black);
+            Button wonMenu = CreateButton(wonPanel.transform, "MenuButton", "MENÚ", new Vector2(170, -50), new Vector2(280, 64), CharcoalLight, Color.white);
+            Button wonSurvey = CreateButton(wonPanel.transform, "SurveyButton", "RESPONDER ENCUESTA", new Vector2(0, -140), new Vector2(370, 64), WineRed, Color.white);
             wonPanel.SetActive(false);
 
             GameObject lostPanel = CreateUIImage(canvasT, "LostPanel", new Color(0.08f, 0.02f, 0.02f, 0.92f), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            GameObject lostAltar = CreateUIImage(lostPanel.transform, "DefeatAltar", new Color(0.045f, 0.018f, 0.02f, 0.92f),
+                new Vector2(0.19f, 0.18f), new Vector2(0.81f, 0.82f), Vector2.zero, Vector2.zero);
+            CryptUITheme.FramePanel(lostAltar, WineRed, 5f);
             CreateText(lostPanel.transform, "Title", "GAME OVER", 58, new Color(0.85f, 0.25f, 0.25f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 60), new Vector2(1000, 80), TextAnchor.MiddleCenter);
-            Button lostRetry = CreateButton(lostPanel.transform, "RetryButton", "REINTENTAR", new Vector2(-160, -50), new Vector2(280, 64), WineRed, Color.white);
-            Button lostMenu = CreateButton(lostPanel.transform, "MenuButton", "MENÚ", new Vector2(160, -50), new Vector2(280, 64), CharcoalLight, Color.white);
+            Button lostRetry = CreateButton(lostPanel.transform, "RetryButton", "REINTENTAR", new Vector2(-170, -50), new Vector2(280, 64), WineRed, Color.white);
+            Button lostMenu = CreateButton(lostPanel.transform, "MenuButton", "MENÚ", new Vector2(170, -50), new Vector2(280, 64), CharcoalLight, Color.white);
+            Button lostSurvey = CreateButton(lostPanel.transform, "SurveyButton", "RESPONDER ENCUESTA", new Vector2(0, -140), new Vector2(370, 64), Orange, Color.black);
             lostPanel.SetActive(false);
 
             GameObject hudCtrlGo = new GameObject("HUDController");
             hudCtrlGo.transform.SetParent(root, false);
             HUDController hudController = hudCtrlGo.AddComponent<HUDController>();
             hudController.Bind(slider, healthText, scoreText, objectiveText, pickupAnnouncement,
-                wonPanel, lostPanel, wonRetry, lostRetry, wonMenu, lostMenu);
+                wonPanel, lostPanel, wonRetry, lostRetry, wonMenu, lostMenu, wonSurvey, lostSurvey);
         }
 
         private static GameObject BuildFirstPersonCrosshair(Transform hud)
@@ -1444,10 +1465,7 @@ namespace EcosDeLaCripta.EditorTools
 
             go.AddComponent<Image>().color = bg;
             Button btn = go.AddComponent<Button>();
-            var colors = btn.colors;
-            colors.highlightedColor = bg * 1.15f;
-            colors.pressedColor = bg * 0.8f;
-            btn.colors = colors;
+            CryptUITheme.StyleButton(btn, bg, name.Contains("Play") || name.Contains("Retry") || name.Contains("Survey"));
 
             Text txt = CreateText(go.transform, "Label", label, 24, fg, Vector2.zero, Vector2.one, new Vector2(0.5f, 0.5f), Vector2.zero, Vector2.zero, TextAnchor.MiddleCenter);
             RectTransform trt = txt.GetComponent<RectTransform>();
