@@ -306,6 +306,7 @@ namespace EcosDeLaCripta.EditorTools
             BuildPowerUp(propsParent, CellToWorld(room2, 7, 12), PowerUpType.Health, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room2, 7, 2), PowerUpType.Damage, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room3, 2, 2), PowerUpType.Speed, pickupClip);
+            BuildPowerUp(propsParent, new Vector3(corridor3.x + 2f, 0f, corridor3.y + 1f), PowerUpType.Health, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room4, 2, 2), PowerUpType.Health, pickupClip);
             BuildPowerUp(propsParent, CellToWorld(room5, 2, 2), PowerUpType.Health, pickupClip);
 
@@ -315,6 +316,8 @@ namespace EcosDeLaCripta.EditorTools
             gmGo.transform.SetParent(root.transform);
             GameManager gm = gmGo.AddComponent<GameManager>();
             gm.SetTotalEnemies(12 + SoulCount);
+
+            new GameObject("AltarDelRitualAR", typeof(Ritual.RitualAltar)).transform.position = new Vector3(79f, 0f, 5f);
 
             BuildLevelUI(root.transform, player.GetComponent<Health>(), hurtClip);
 

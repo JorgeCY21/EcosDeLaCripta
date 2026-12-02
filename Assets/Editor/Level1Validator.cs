@@ -26,7 +26,7 @@ namespace EcosDeLaCripta.EditorTools
             Require(Object.FindObjectsByType<EnemyHealthBar>(FindObjectsSortMode.None).Length == 12 + LevelBuilder.SoulCount, "Todos los enemigos deben tener barra de vida");
             Require(Object.FindObjectsByType<KillGate>(FindObjectsSortMode.None).Length == 5, "El nivel debe tener 5 sellos");
             Require(Object.FindObjectsByType<SpikeTrap>(FindObjectsSortMode.None).Length == 8, "El nivel debe tener 8 trampas");
-            Require(Object.FindObjectsByType<PowerUp>(FindObjectsSortMode.None).Length == 8, "El nivel debe tener 8 power-ups visibles");
+            Require(Object.FindObjectsByType<PowerUp>(FindObjectsSortMode.None).Length == 9, "El nivel debe tener 9 power-ups visibles");
 
             string[] solidProps = { "barrel", "table", "chair", "chest", "rocks", "stones", "wood-structure", "shield-round", "shield-rectangle", "weapon-sword", "Torch" };
             Transform[] allTransforms = Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None);
