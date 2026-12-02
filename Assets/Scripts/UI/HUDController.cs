@@ -146,9 +146,9 @@ namespace EcosDeLaCripta.UI
             if (objectiveText == null) return;
             if (defeated < 2) objectiveText.text = $"I  ANTESALA DE LOS ECOS  •  {defeated}/2";
             else if (defeated < 5) objectiveText.text = $"II  GALERÍA DE CUCHILLAS  •  {defeated - 2}/3";
-            else if (defeated < 8) objectiveText.text = $"III  OSARIO VERDE  •  {defeated - 5}/3";
-            else if (defeated < 11) objectiveText.text = $"IV  SANTUARIO DEL BRUTO  •  {defeated - 8}/3";
-            else if (defeated < 12) objectiveText.text = "V  ARENA DE LA TRAYECTORIA  •  0/1";
+            else if (defeated < 15) objectiveText.text = $"III  ENJAMBRE DE ALMAS  •  {defeated - 5}/10";
+            else if (defeated < 18) objectiveText.text = $"IV  SANTUARIO DEL BRUTO  •  {defeated - 15}/3";
+            else if (defeated < 19) objectiveText.text = "V  ARENA DE LA TRAYECTORIA  •  0/1";
             else objectiveText.text = "VI  DERROTA AL GUARDIÁN DE LA CRIPTA";
         }
 
