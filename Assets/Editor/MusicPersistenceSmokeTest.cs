@@ -50,7 +50,7 @@ namespace EcosDeLaCripta.EditorTools
                 Debug.Log(failed
                     ? "[MusicPersistenceSmokeTest] FALLÓ"
                     : "[MusicPersistenceSmokeTest] OK: AMBIENTE continuó del menú al nivel y BOSS_FINAL tomó el control en la arena.");
-                EditorApplication.Exit(failed ? 1 : 0);
+                if (Application.isBatchMode) EditorApplication.Exit(failed ? 1 : 0);
                 return;
             }
 
@@ -81,7 +81,7 @@ namespace EcosDeLaCripta.EditorTools
                     PlayerController player = UnityEngine.Object.FindFirstObjectByType<PlayerController>();
                     Require(player != null, "No apareció el jugador tras cargar el nivel");
                     Vector3 position = player.transform.position;
-                    position.x = 66f;
+                    position.x = 84f;
                     CharacterController controller = player.GetComponent<CharacterController>();
                     controller.enabled = false;
                     player.transform.position = position;

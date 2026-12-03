@@ -1552,7 +1552,7 @@ MonoBehaviour:
   bossClip: {fileID: 8300000, guid: 670d7530d1e9bdc4daea3baad5553f38, type: 3}
   player: {fileID: 0}
   boss: {fileID: 0}
-  bossRoomStartX: 65.5
+  bossRoomStartX: 83.5
   crossfadeDuration: 1.25
   ambientVolume: 0.32
   bossVolume: 0.42
@@ -14944,7 +14944,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Cargando Fase 1... 0%
+  m_Text: Descendiendo a la cripta... 0%
 --- !u!222 &1123273082
 CanvasRenderer:
   m_ObjectHideFlags: 0

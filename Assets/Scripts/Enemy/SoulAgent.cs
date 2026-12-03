@@ -76,6 +76,7 @@ namespace EcosDeLaCripta.Enemy
 
         private void HandleDeath()
         {
+            UI.ReleasedSoul.Spawn(transform.position + Vector3.up * .7f);
             Stop();
             controller.enabled = false;
             foreach (Renderer renderer in GetComponentsInChildren<Renderer>()) renderer.enabled = false;

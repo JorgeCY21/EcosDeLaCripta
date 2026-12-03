@@ -55,6 +55,10 @@ Thumbs.db
 /Assets/Settings/SampleSceneProfile.asset
 /Assets/Settings/SampleSceneProfile.asset.meta
 
+# Copias de recuperación del editor tras un cierre inesperado
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+
 # Paquetes exportados y compilados locales
 *.unitypackage
 *.zip

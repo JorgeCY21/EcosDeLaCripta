@@ -54468,9 +54468,9 @@ MonoBehaviour:
   preferredDistance: 4.2
   projectileCooldown: 1.65
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 1, y: 1}
+  arenaMax: {x: 9, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0
@@ -75251,9 +75251,9 @@ MonoBehaviour:
   preferredDistance: 4.2
   projectileCooldown: 1.65
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 17, y: 1}
+  arenaMax: {x: 25, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0
@@ -93403,9 +93403,9 @@ MonoBehaviour:
   preferredDistance: 4.2
   projectileCooldown: 1.65
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 1, y: 1}
+  arenaMax: {x: 9, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0
@@ -124057,9 +124057,9 @@ MonoBehaviour:
   preferredDistance: 4.8
   projectileCooldown: 1.35
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 49, y: 1}
+  arenaMax: {x: 57, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0
@@ -195810,9 +195810,9 @@ MonoBehaviour:
   preferredDistance: 4.2
   projectileCooldown: 1.65
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 17, y: 1}
+  arenaMax: {x: 25, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0
@@ -224946,7 +224946,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "\xA1FASE 1 COMPLETADA!"
+  m_Text: "LAS ALMAS DESCANSAN"
 --- !u!222 &1838689491
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -237360,9 +237360,9 @@ MonoBehaviour:
   preferredDistance: 4.2
   projectileCooldown: 1.65
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 49, y: 1}
+  arenaMax: {x: 57, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0
@@ -246252,9 +246252,9 @@ MonoBehaviour:
   preferredDistance: 4.2
   projectileCooldown: 1.65
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 17, y: 1}
+  arenaMax: {x: 25, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0
@@ -265905,9 +265905,9 @@ MonoBehaviour:
   preferredDistance: 4.2
   projectileCooldown: 1.65
   bossRadialAttack: 0
-  constrainToArena: 0
-  arenaMin: {x: 0, y: 0}
-  arenaMax: {x: 0, y: 0}
+  constrainToArena: 1
+  arenaMin: {x: 49, y: 1}
+  arenaMax: {x: 57, y: 9}
   waypoints: []
   waypointReachDistance: 0.55
   alwaysFollowWaypoints: 0

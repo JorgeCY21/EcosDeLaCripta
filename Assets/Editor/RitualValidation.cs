@@ -228,7 +228,7 @@ namespace EcosDeLaCripta.EditorTools
             }
         }
 
-        private static void CaptureCanvas(Canvas canvas, string path)
+        internal static void CaptureCanvas(Canvas canvas, string path)
         {
             Camera camera = Camera.main;
             RenderMode mode = canvas.renderMode;

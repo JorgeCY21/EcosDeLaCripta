@@ -21,6 +21,8 @@ namespace EcosDeLaCripta.EditorTools
             Require(cameraRig != null, "Falta CameraFollow");
             Require(Object.FindFirstObjectByType<HUDController>() != null, "Falta HUDController");
             Require(Object.FindObjectsByType<EnemyAI>(FindObjectsSortMode.None).Length == 12, "El nivel debe tener 12 enemigos clásicos");
+            foreach (EnemyAI enemy in Object.FindObjectsByType<EnemyAI>(FindObjectsSortMode.None))
+                Require(enemy.HasArenaBounds, "Un enemigo clásico no tiene límites de sala: " + enemy.name);
             Require(Object.FindObjectsByType<SoulAgent>(FindObjectsSortMode.None).Length == LevelBuilder.SoulCount, "Faltan almas del enjambre");
             Require(Object.FindObjectsByType<SoulFlock>(FindObjectsSortMode.None).Length == 1, "Debe existir un enjambre de almas");
             Require(Object.FindObjectsByType<EnemyHealthBar>(FindObjectsSortMode.None).Length == 12 + LevelBuilder.SoulCount, "Todos los enemigos deben tener barra de vida");

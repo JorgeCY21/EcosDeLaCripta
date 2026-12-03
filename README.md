@@ -2,6 +2,20 @@
 
 Proyecto de videojuego 3D desarrollado en Unity. Incluye menú, instrucciones y un nivel de seis criptas con enemigos, trampas, mejoras, un guardián de ataque predictivo y un jefe final.
 
+## El último eco: relato y cierre de la aventura
+
+La cripta se construyó para proteger a los muertos. Su guardián, incapaz de dejarlos partir, convirtió el refugio en una prisión. El jugador es un custodio que escucha sus voces y desciende para romper los sellos. Derrotar a las almas del osario rompe su corrupción: sus ecos ascienden y, más adelante, ofrecen su protección al restaurar la Égida en el altar AR.
+
+Al pulsar **Jugar desde MainMenu**, un prólogo de tres páginas presenta la misión. **Espacio**, Continuar y Omitir historia permiten avanzar o saltarlo; **Esc** lo omite. El prólogo pausa el combate y restaura los controles y la perspectiva al terminar. Los reintentos no repiten la introducción. Entrar directamente en Level1 desde el editor permite probar el encuentro sin pasar por el prólogo.
+
+Cada sala descubierta muestra un mensaje breve sin pausar la acción. El minimapa revela únicamente las salas visitadas; blanco indica la posición del jugador, cian la sala actual, dorado una sala despejada y rojo un sello aún cerrado. La letra **A** aparece al descubrir el pasillo del altar. No muestra enemigos ni revela salas a distancia. El punto de reintento del pacto recupera el mapa anterior al jefe.
+
+La muerte del jefe inicia un desenlace de ocho segundos: la cámara se abre, las almas ascienden y se ilumina una salida. **Espacio o Esc** permiten saltarlo tras el primer instante. A continuación aparecen el epílogo, el puntaje, los créditos del equipo y los botones de encuesta, menú y nueva partida. El HUD de combate se oculta y la tecla R no interrumpe el desenlace ni una encuesta abierta.
+
+La evaluación integrada conserva las 18 preguntas de GUESS-18 y su exportación CSV. La nueva suite recorre todas las preguntas sin guardar respuestas ficticias. Usa **Ecos de la Cripta > Validar relato, minimapa y desenlace**, fuera de Play Mode y con la escena guardada. El reporte y las capturas se generan en Temp; las evidencias de cierre se conservan localmente en Entregables/Cierre. La narrativa, el mapa y el epílogo se construyen desde HUDController al iniciar, por lo que también aparecen al regenerar el nivel con LevelBuilder.
+
+La encuesta usa Liberation Sans, una fuente dinámica incluida con los recursos oficiales de TextMesh Pro. Su licencia SIL Open Font License se conserva junto al archivo en Assets/Resources/SurveyFonts. Los textos de respuesta usan tamaño 20 y botones ampliados para mantener su legibilidad en ventanas reducidas.
+
 ## Abrir el proyecto
 
 1. Instala **Unity 6000.3.15f1** desde Unity Hub.
@@ -43,6 +57,8 @@ Para experimentar, selecciona `Level1/EnjambreDeAlmas` en la jerarquía y ajusta
 
 El nivel tiene 22 enemigos en total: 12 clásicos y 10 almas. Los cinco sellos requieren 2, 5, 15, 18 y 19 bajas acumuladas. La victoria sigue dependiendo del jefe final.
 
+Los doce enemigos clásicos también tienen límites de sala. Solo detectan al jugador al entrar en su encuentro y tenerlo a la vista; al salir, cortan la persecución y regresan a patrullar. Los ataques requieren visión directa, por lo que los muros y sellos cerrados bloquean la detección y el disparo. El guardián predictivo sigue su circuito, pero solo carga y dispara hacia un jugador visible dentro de su arena. **Ecos de la Cripta > Validar límites y persecución por salas** comprueba estos casos y guarda el resultado en Temp/EnemyRoomValidation.txt.
+
 Hay una poción **VIDA +2** en el pasillo entre la sala de los tres enemigos difíciles y la arena del Guardián de Trayectoria. Se recoge al pasar por encima y recupera hasta dos puntos, sin superar la vida máxima. El nivel tiene nueve mejoras en total.
 
 Ejecuta **Ecos de la Cripta > Validar enjambre de almas** fuera de Play Mode y con la escena guardada para verificar conteos, patrulla, persecución, reagrupamiento, proyectiles, puntaje y apertura del sello. El resultado queda en `Temp/SoulFlockValidation.txt`; las capturas de patrulla y persecución, en `Temp/SoulFlock.png` y `Temp/SoulFlockChase.png`. La prueba vuelve a abrir la escena guardada al terminar. **Construir Solo Nivel 1** también incluye el encuentro al regenerar el nivel completo.
@@ -50,6 +66,8 @@ Ejecuta **Ecos de la Cripta > Validar enjambre de almas** fuera de Play Mode y c
 ## Ritual AR: la Égida de las Almas (Laboratorio 09)
 
 Tras derrotar al Guardián de Trayectoria, el altar del pasillo final invita a pulsar **E**. El juego se pausa y muestra un sello original y un desafío de seis dígitos. En el complemento Android, introduce ese desafío, enfoca el sello del monitor, memoriza el orden de SOL / LUNA / ECO y repítelo con los tres botones. El escudo se restaura y la app entrega ocho dígitos para canjear en el altar de PC.
+
+El pasillo del altar tiene su propia pista tranquila, **PactoAlmas**, que sustituye al ambiente de tensión después de derrotar al Guardián de Trayectoria y continúa durante la pausa del ritual. La música del jefe final solo comienza al entrar en su arena. Al vencerlo suena **AlmasLibres**, una melodía de celebración en re mayor a 108 BPM; acompaña el desenlace, el epílogo y los créditos. Volver al menú recupera su ambiente habitual. El director persistente toma el límite de la arena desde la escena del nivel, conservando la reproducción del menú sin heredar límites antiguos. Las pistas originales del pacto y de victoria se pueden regenerar con Tools/create_pact_music.py y Tools/create_victory_music.py. **Ecos de la Cripta > Validar música del pacto y jefe** comprueba estas transiciones desde MainMenu; el resultado queda en Temp/PactMusicValidation.txt.
 
 El canje abre el sello final y equipa una Égida que absorbe tres impactos. Los impactos simultáneos comparten un breve intervalo de protección. Las runas alrededor del héroe y el indicador del HUD muestran las cargas restantes. Si mueres después del ritual, **R** o Reintentar te devuelven al pasillo final con el escudo restaurado, conservando el puntaje y las bajas anteriores al pacto. Los enemigos de la arena final se reinician. Este punto de reintento dura durante la sesión; volver al menú o cerrar el juego inicia una aventura nueva.
 

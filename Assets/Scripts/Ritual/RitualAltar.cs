@@ -90,7 +90,7 @@ namespace EcosDeLaCripta.Ritual
             response = RitualUI.Input(modal, "Respuesta", "8 dígitos", 8, new Vector2(620, 80), new Vector2(420, -120));
             response.onEndEdit.AddListener(_ => { if (Keyboard.current != null && Keyboard.current.enterKey.isPressed) Redeem(); });
             RitualUI.Button(modal, "Vincular", "VINCULAR ESCUDO", new Vector2(620, 70), new Vector2(420, -225), Redeem);
-            message = RitualUI.Label(modal, "Feedback", "La partida está en pausa. Tu progreso se conserva.", 24,
+            message = RitualUI.Label(modal, "Feedback", "Las almas que liberaste recuerdan el pacto.\nRestaura su Égida para que te acompañen ante el guardián.", 24,
                 new Vector2(700, 95), new Vector2(420, -330), RitualUI.Muted);
             RitualUI.Button(modal, "Volver", "VOLVER A LA CRIPTA", new Vector2(420, 58), new Vector2(0, -460), Close);
             modal.gameObject.SetActive(false);

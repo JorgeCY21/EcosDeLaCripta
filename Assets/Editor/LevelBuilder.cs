@@ -246,6 +246,7 @@ namespace EcosDeLaCripta.EditorTools
             EnemyAI scoutB = BuildEnemy(root.transform, CellToWorld(room0, 7, 7), kenneyMat, enemyAnimCtrl, scale: 0.88f, maxHealth: 2);
             scoutB.ConfigureVariant(3.1f, 7f, 1, 100, 6.5f);
             scoutB.ConfigureAudio(attackClip);
+            ConfigureRoomBounds(room0, scoutA, scoutB);
 
             EnemyAI roomGuardA = BuildEnemy(root.transform, CellToWorld(room1, 3, 7), kenneyMat, enemyAnimCtrl, maxHealth: 3);
             roomGuardA.ConfigureVariant(2.5f, 5.5f, 1, 125, 7f);
@@ -257,6 +258,7 @@ namespace EcosDeLaCripta.EditorTools
             acolyteA.ConfigureVariant(2.15f, 5f, 1, 175, 8f);
             acolyteA.ConfigureRanged(enemyBoltPrefab);
             acolyteA.ConfigureAudio(attackClip);
+            ConfigureRoomBounds(room1, roomGuardA, roomGuardB, acolyteA);
 
             BuildSoulEncounter(root.transform, room2, attackClip);
 
@@ -270,6 +272,7 @@ namespace EcosDeLaCripta.EditorTools
             acolyteC.ConfigureVariant(2.15f, 5f, 1, 200, 8f);
             acolyteC.ConfigureRanged(enemyBoltPrefab, 7.5f, 4.8f, 1.35f);
             acolyteC.ConfigureAudio(attackClip);
+            ConfigureRoomBounds(room3, brute, bruteGuard, acolyteC);
 
             Transform waypointRoot = NewChild(root.transform, "PredictiveGuardianWaypoints");
             Transform[] predictiveRoute = BuildWaypoints(waypointRoot, room4);
@@ -331,6 +334,12 @@ namespace EcosDeLaCripta.EditorTools
         private static Vector3 CellToWorld(Vector2Int roomOrigin, int localX, int localZ)
         {
             return new Vector3((roomOrigin.x + localX) * CellSize, 0f, (roomOrigin.y + localZ) * CellSize);
+        }
+
+        private static void ConfigureRoomBounds(Vector2Int room, params EnemyAI[] enemies)
+        {
+            foreach (EnemyAI enemy in enemies)
+                enemy.ConfigureArenaBounds(room.x + 1, room.x + RoomSize - 2, room.y + 1, room.y + RoomSize - 2);
         }
 
         internal static void BuildSoulEncounter(Transform parent, Vector2Int room, AudioClip attackClip)
@@ -1044,7 +1053,7 @@ namespace EcosDeLaCripta.EditorTools
             GameObject root = new GameObject("MainMenu");
             GameObject audioDirectorGo = new GameObject("DungeonAudioDirector");
             audioDirectorGo.transform.SetParent(root.transform, false);
-            audioDirectorGo.AddComponent<DungeonAudioDirector>().Configure(null, null, 65.5f,
+            audioDirectorGo.AddComponent<DungeonAudioDirector>().Configure(null, null, 83.5f,
                 LoadCustomAudio("Ambiente"), LoadCustomAudio("BossFinal"));
             Transform backdrop = NewChild(root.transform, "Backdrop");
 
@@ -1200,7 +1209,7 @@ namespace EcosDeLaCripta.EditorTools
             loadingBar.maxValue = 1;
             loadingBar.value = 0;
 
-            Text loadingText = CreateText(loadingPanel.transform, "LoadingText", "Cargando Fase 1... 0%", 20, new Color(0.85f, 0.85f, 0.85f),
+            Text loadingText = CreateText(loadingPanel.transform, "LoadingText", "Descendiendo a la cripta... 0%", 20, new Color(0.85f, 0.85f, 0.85f),
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, -50), new Vector2(700, 30), TextAnchor.MiddleCenter);
             loadingPanel.SetActive(false);
 
@@ -1308,7 +1317,7 @@ namespace EcosDeLaCripta.EditorTools
             GameObject wonAltar = CreateUIImage(wonPanel.transform, "CompletionAltar", new Color(0.025f, 0.032f, 0.024f, 0.92f),
                 new Vector2(0.19f, 0.18f), new Vector2(0.81f, 0.82f), Vector2.zero, Vector2.zero);
             CryptUITheme.FramePanel(wonAltar, GoldGem, 5f);
-            CreateText(wonPanel.transform, "Title", "¡FASE 1 COMPLETADA!", 52, new Color(0.4f, 0.85f, 0.5f),
+            CreateText(wonPanel.transform, "Title", "LAS ALMAS DESCANSAN", 48, GoldGem,
                 new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0, 60), new Vector2(1000, 80), TextAnchor.MiddleCenter);
             Button wonRetry = CreateButton(wonPanel.transform, "RetryButton", "JUGAR DE NUEVO", new Vector2(-170, -50), new Vector2(280, 64), Orange, Color.black);
             Button wonMenu = CreateButton(wonPanel.transform, "MenuButton", "MENÚ", new Vector2(170, -50), new Vector2(280, 64), CharcoalLight, Color.white);

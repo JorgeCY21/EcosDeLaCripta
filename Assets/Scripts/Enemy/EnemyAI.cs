@@ -152,6 +152,32 @@ namespace EcosDeLaCripta.Enemy
         private readonly Collider[] separationBuffer = new Collider[12];
         private float separationRefresh;
         private Vector3 cachedSeparation;
+        private bool returningHome;
+        private readonly RaycastHit[] sightHits = new RaycastHit[32];
+
+        public bool HasArenaBounds => constrainToArena;
+        public bool ContainsInArena(Vector3 point) => !constrainToArena ||
+            (point.x >= arenaMin.x - .001f && point.x <= arenaMax.x + .001f && point.z >= arenaMin.y - .001f && point.z <= arenaMax.y + .001f);
+
+        private bool PlayerInRoom() => !constrainToArena ||
+            (player != null && player.position.x >= arenaMin.x - .5f && player.position.x <= arenaMax.x + .5f &&
+             player.position.z >= arenaMin.y - .5f && player.position.z <= arenaMax.y + .5f);
+
+        private bool CanSeePlayer()
+        {
+            if (player == null || !PlayerInRoom()) return false;
+            Vector3 origin = transform.position + Vector3.up * .8f;
+            Vector3 direction = player.position + Vector3.up * .65f - origin;
+            int count = Physics.RaycastNonAlloc(origin, direction.normalized, sightHits, direction.magnitude,
+                Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore);
+            for (int i = 0; i < count; i++)
+            {
+                Collider hit = sightHits[i].collider;
+                if (hit.GetComponentInParent<Health>() != null) continue;
+                return false;
+            }
+            return true;
+        }
 
         private void Awake()
         {
@@ -180,12 +206,22 @@ namespace EcosDeLaCripta.Enemy
 
             float dt = Time.deltaTime;
             float dist = Vector3.Distance(transform.position, player.position);
+            bool playerInRoom = PlayerInRoom();
+            bool visible = playerInRoom && CanSeePlayer();
 
             bool routeOnly = alwaysFollowWaypoints && waypoints != null && waypoints.Length > 0;
             if (!routeOnly)
             {
-                if (State == EnemyState.Patrol && dist <= detectionRadius) State = EnemyState.Chase;
-                else if (State == EnemyState.Chase && dist >= loseRadius) State = EnemyState.Patrol;
+                if (State == EnemyState.Patrol && visible && dist <= detectionRadius)
+                {
+                    State = EnemyState.Chase;
+                    returningHome = false;
+                }
+                else if (State == EnemyState.Chase && (!playerInRoom || dist >= loseRadius))
+                {
+                    State = EnemyState.Patrol;
+                    returningHome = true;
+                }
             }
             else
             {
@@ -208,7 +244,7 @@ namespace EcosDeLaCripta.Enemy
                     {
                         steer = SteeringUtility.SeekArrive(transform.position, velocity, player.position,
                             maxSpeed, maxForce, preferredDistance, out desired);
-                        UpdatePredictiveAttack(dist, dt);
+                        UpdatePredictiveAttack(dist, dt, visible);
                         ApplyMovement(steer, dt);
                         return;
                     }
@@ -222,7 +258,7 @@ namespace EcosDeLaCripta.Enemy
                     {
                         steer = SteeringUtility.SeekArrive(transform.position, velocity, player.position, maxSpeed, maxForce, preferredDistance, out desired);
                     }
-                    if (dist <= fireRange && attackTimer <= 0f)
+                    if (visible && dist <= fireRange && attackTimer <= 0f)
                     {
                         attackTimer = projectileCooldown;
                         FireBolt((player.position + Vector3.up * 0.45f) - (transform.position + Vector3.up * 0.65f));
@@ -231,7 +267,7 @@ namespace EcosDeLaCripta.Enemy
                 else
                 {
                     steer = SteeringUtility.SeekArrive(transform.position, velocity, player.position, maxSpeed, maxForce, slowRadius, out desired);
-                    if (dist <= attackRange)
+                    if (visible && dist <= attackRange)
                     {
                         attackTimer -= dt;
                         if (attackTimer <= 0f)
@@ -247,7 +283,12 @@ namespace EcosDeLaCripta.Enemy
             }
             else
             {
-                if (waypoints != null && waypoints.Length > 0)
+                if (returningHome && Vector3.ProjectOnPlane(transform.position - patrolCenter, Vector3.up).magnitude > .75f)
+                {
+                    steer = SteeringUtility.SeekArrive(transform.position, velocity, patrolCenter, maxSpeed, maxForce, 1.5f, out desired);
+                    wanderTarget = patrolCenter;
+                }
+                else if (waypoints != null && waypoints.Length > 0)
                 {
                     Transform waypoint = waypoints[Mathf.Clamp(waypointIndex, 0, waypoints.Length - 1)];
                     if (waypoint != null && Vector3.Distance(transform.position, waypoint.position) <= waypointReachDistance)
@@ -259,10 +300,11 @@ namespace EcosDeLaCripta.Enemy
                         maxSpeed, maxForce, slowRadius, out desired);
                     wanderTarget = waypointTarget;
                     if (routeOnly && predictiveRanged)
-                        UpdatePredictiveAttack(dist, dt);
+                        UpdatePredictiveAttack(dist, dt, visible);
                 }
                 else
                 {
+                    returningHome = false;
                     steer = SteeringUtility.WanderImproved(transform.position, velocity, ref wanderAngle,
                         wanderDistance, wanderRadius, wanderJitterDeg, dt, maxSpeed, maxForce, out desired, out wanderTarget);
                 }
@@ -293,7 +335,7 @@ namespace EcosDeLaCripta.Enemy
                 attackCooldown *= 0.65f;
             }
 
-            if (bossRadialAttack && State == EnemyState.Chase && boltPrefab != null)
+            if (bossRadialAttack && State == EnemyState.Chase && visible && boltPrefab != null)
             {
                 specialTimer -= dt;
                 if (specialTimer <= 0f)
@@ -359,8 +401,14 @@ namespace EcosDeLaCripta.Enemy
             if (animator != null) animator.SetFloat("Speed", velocity.magnitude / Mathf.Max(0.01f, maxSpeed));
         }
 
-        private void UpdatePredictiveAttack(float distance, float dt)
+        private void UpdatePredictiveAttack(float distance, float dt, bool targetVisible)
         {
+            if (!targetVisible)
+            {
+                predictiveCharging = false;
+                ClearTrajectory();
+                return;
+            }
             if (predictiveCharging)
             {
                 predictiveChargeTimer -= dt;
@@ -503,7 +551,11 @@ namespace EcosDeLaCripta.Enemy
 
         private void HandleDamaged(int amount)
         {
-            if (!health.IsDead && !alwaysFollowWaypoints) State = EnemyState.Chase;
+            if (!health.IsDead && !alwaysFollowWaypoints && CanSeePlayer())
+            {
+                State = EnemyState.Chase;
+                returningHome = false;
+            }
         }
 
         private void FireBolt(Vector3 direction)

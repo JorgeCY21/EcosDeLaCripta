@@ -74,6 +74,8 @@ namespace EcosDeLaCripta.UI
         private int questionIndex;
         private string outcome;
         private bool submitted;
+        private static Font surveyFont;
+        public bool IsOpen => panel != null && panel.activeInHierarchy;
 
         public void Configure(Transform canvas, Action closed)
         {
@@ -103,40 +105,40 @@ namespace EcosDeLaCripta.UI
             RectTransform card = MakeRect("SurveyCard", panel, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(1120f, 780f));
             card.gameObject.AddComponent<Image>().color = PanelColor;
             CryptUITheme.FramePanel(card.gameObject, Accent, 5f);
-            AddText(card, "Eyebrow", "INSTRUMENTO DE EVALUACIÓN  /  GUESS-18", 14, new Color(0.66f, 0.56f, 0.48f),
+            AddText(card, "Eyebrow", "INSTRUMENTO DE EVALUACIÓN  /  GUESS-18", 18, new Color(0.76f, 0.68f, 0.60f),
                 new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -24f), new Vector2(700f, 24f), TextAnchor.MiddleCenter, FontStyle.Bold);
             AddText(card, "Title", "ENCUESTA DE EXPERIENCIA", 32, Accent,
                 new Vector2(0f, 1f), new Vector2(1f, 1f), new Vector2(0f, 1f), new Vector2(42f, -52f), new Vector2(-84f, 52f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            progressText = AddText(card, "Progress", "PREGUNTA 1 DE 18", 17, TextColor,
+            progressText = AddText(card, "Progress", "PREGUNTA 1 DE 18", 21, TextColor,
                 new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -112f), new Vector2(700f, 32f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            dimensionText = AddText(card, "Dimension", "", 16, Accent,
+            dimensionText = AddText(card, "Dimension", "", 20, Accent,
                 new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -152f), new Vector2(850f, 30f), TextAnchor.MiddleCenter, FontStyle.Bold);
-            questionText = AddText(card, "Question", "", 27, TextColor,
+            questionText = AddText(card, "Question", "", 32, TextColor,
                 new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.58f), new Vector2(0.5f, 0.5f), new Vector2(0f, 48f), new Vector2(900f, 150f), TextAnchor.MiddleCenter, FontStyle.Normal);
-            AddText(card, "ScaleHelp", "Selecciona una respuesta del 1 al 7", 17, new Color(0.72f, 0.68f, 0.65f),
-                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -52f), new Vector2(700f, 30f), TextAnchor.MiddleCenter, FontStyle.Normal);
+            AddText(card, "ScaleHelp", "Selecciona una respuesta del 1 al 7", 20, new Color(0.82f, 0.78f, 0.75f),
+                new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -38f), new Vector2(700f, 30f), TextAnchor.MiddleCenter, FontStyle.Normal);
 
             choiceButtons = new Button[7];
             for (int i = 0; i < choiceButtons.Length; i++)
             {
                 int answer = i + 1;
                 Button button = MakeButton(card, "Choice" + answer, answer.ToString(),
-                    new Vector2(-390f + i * 130f, -125f), new Vector2(116f, 78f), new Color(0.19f, 0.15f, 0.16f), TextColor, 22);
+                    new Vector2(-435f + i * 145f, -132f), new Vector2(138f, 138f), new Color(0.19f, 0.15f, 0.16f), TextColor, 20);
                 button.onClick.AddListener(() => SelectAnswer(answer));
                 choiceButtons[i] = button;
             }
 
-            statusText = AddText(card, "Status", "", 15, TextColor,
+            statusText = AddText(card, "Status", "", 18, TextColor,
                 new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 125f), new Vector2(1000f, 42f), TextAnchor.MiddleCenter, FontStyle.Normal);
-            previousButton = MakeButton(card, "Previous", "‹  ANTERIOR", new Vector2(-340f, 45f), new Vector2(220f, 58f), new Color(0.22f, 0.17f, 0.18f), TextColor, 17);
+            previousButton = MakeButton(card, "Previous", "‹  ANTERIOR", new Vector2(-340f, -322f), new Vector2(220f, 62f), new Color(0.22f, 0.17f, 0.18f), TextColor, 21);
             previousButton.onClick.AddListener(PreviousQuestion);
-            nextButton = MakeButton(card, "Next", "SIGUIENTE  ›", new Vector2(340f, 45f), new Vector2(220f, 58f), Accent, Color.black, 17);
+            nextButton = MakeButton(card, "Next", "SIGUIENTE  ›", new Vector2(340f, -322f), new Vector2(220f, 62f), Accent, TextColor, 21);
             nextButton.onClick.AddListener(NextQuestion);
-            submitButton = MakeButton(card, "Submit", "GUARDAR RESPUESTAS", new Vector2(340f, 45f), new Vector2(280f, 58f), Accent, Color.black, 16);
+            submitButton = MakeButton(card, "Submit", "GUARDAR RESPUESTAS", new Vector2(340f, -322f), new Vector2(300f, 62f), Accent, TextColor, 20);
             submitButton.onClick.AddListener(Submit);
-            closeButton = MakeButton(card, "Close", "VOLVER", new Vector2(0f, 45f), new Vector2(220f, 58f), new Color(0.22f, 0.17f, 0.18f), TextColor, 17);
+            closeButton = MakeButton(card, "Close", "VOLVER", new Vector2(0f, -322f), new Vector2(220f, 62f), new Color(0.22f, 0.17f, 0.18f), TextColor, 21);
             closeButton.onClick.AddListener(() => { panel.SetActive(false); onClose?.Invoke(); });
-            folderButton = MakeButton(card, "OpenFolder", "ABRIR CARPETA CSV", new Vector2(-285f, 45f), new Vector2(280f, 58f), new Color(0.22f, 0.17f, 0.18f), TextColor, 16);
+            folderButton = MakeButton(card, "OpenFolder", "ABRIR CARPETA CSV", new Vector2(-285f, -322f), new Vector2(300f, 62f), new Color(0.22f, 0.17f, 0.18f), TextColor, 20);
             folderButton.onClick.AddListener(OpenExportFolder);
         }
 
@@ -151,8 +153,9 @@ namespace EcosDeLaCripta.UI
             for (int i = 0; i < choiceButtons.Length; i++)
             {
                 Text label = choiceButtons[i].GetComponentInChildren<Text>();
-                label.text = i + 1 + "\n" + Choices[i].Substring(4);
-                label.fontSize = 12;
+                label.text = "<b><size=26>" + (i + 1) + "</size></b>\n" + Choices[i].Substring(4);
+                label.fontSize = 20;
+                label.fontStyle = FontStyle.Normal;
                 label.horizontalOverflow = HorizontalWrapMode.Wrap;
                 bool selected = answers[questionIndex] == i + 1;
                 choiceButtons[i].GetComponent<Image>().color = selected ? new Color(0.42f, 0.19f, 0.09f) : new Color(0.12f, 0.095f, 0.095f);
@@ -290,7 +293,8 @@ namespace EcosDeLaCripta.UI
             RectTransform rect = MakeRect(name, parent.gameObject, anchorMin, anchorMax, position, dimensions);
             rect.pivot = pivot;
             Text text = rect.gameObject.AddComponent<Text>();
-            text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (surveyFont == null) surveyFont = Resources.Load<Font>("SurveyFonts/LiberationSans");
+            text.font = surveyFont != null ? surveyFont : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
             text.text = value;
             text.fontSize = size;
             text.color = color;

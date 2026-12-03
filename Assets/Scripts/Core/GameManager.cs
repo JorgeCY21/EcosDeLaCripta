@@ -52,6 +52,8 @@ namespace EcosDeLaCripta.Core
             if (State != GameState.Playing && keyboard != null && keyboard.rKey.wasPressedThisFrame &&
                 (State == GameState.Won || State == GameState.Lost))
             {
+                if ((UI.CryptJourney.Instance != null && UI.CryptJourney.Instance.BlocksRestart) ||
+                    FindFirstObjectByType<UI.HUDController>()?.IsSurveyOpen == true) return;
                 RestartLevel();
             }
         }
@@ -60,6 +62,7 @@ namespace EcosDeLaCripta.Core
 
         public void StartLevel()
         {
+            Time.timeScale = 1f;
             Ritual.RitualProgress.BeginLevel(out int restoredScore, out int restoredKills);
             Score = restoredScore;
             enemiesDefeated = restoredKills;
@@ -93,6 +96,7 @@ namespace EcosDeLaCripta.Core
 
         public void RestartLevel()
         {
+            Time.timeScale = 1f;
             if (State == GameState.Lost) Ritual.RitualProgress.RequestRestore();
             Scene scene = SceneManager.GetActiveScene();
             SceneManager.LoadScene(scene.buildIndex);
@@ -100,6 +104,7 @@ namespace EcosDeLaCripta.Core
 
         public void ReturnToMenu()
         {
+            Time.timeScale = 1f;
             Ritual.RitualProgress.Reset();
             SceneManager.LoadScene(MainMenuScene);
         }

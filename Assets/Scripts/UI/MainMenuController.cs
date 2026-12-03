@@ -55,6 +55,7 @@ namespace EcosDeLaCripta.UI
 
         private void OnPlayClicked()
         {
+            CryptJourney.IntroRequested = true;
             if (playButton != null) playButton.interactable = false;
             if (menuPanel != null) menuPanel.SetActive(false);
             if (loadingPanel != null) loadingPanel.SetActive(true);
@@ -70,12 +71,12 @@ namespace EcosDeLaCripta.UI
             {
                 float pct = Mathf.Clamp01(op.progress / 0.9f);
                 if (loadingBar != null) loadingBar.value = pct;
-                if (loadingText != null) loadingText.text = $"Cargando Fase 1... {Mathf.RoundToInt(pct * 100f)}%";
+                if (loadingText != null) loadingText.text = $"Descendiendo a la cripta... {Mathf.RoundToInt(pct * 100f)}%";
                 yield return null;
             }
 
             if (loadingBar != null) loadingBar.value = 1f;
-            if (loadingText != null) loadingText.text = "Cargando Fase 1... 100%";
+            if (loadingText != null) loadingText.text = "Descendiendo a la cripta... 100%";
 
             yield return new WaitForSeconds(0.35f);
             op.allowSceneActivation = true;
